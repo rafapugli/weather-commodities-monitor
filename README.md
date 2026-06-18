@@ -65,7 +65,6 @@ weather-commodities-monitor/
 ├── .env.example           # required env vars (no real secrets)
 ├── requirements.txt
 ├── research/
-│   ├── literature/        # source PDFs / saved links
 │   ├── bibliography.md    # annotated bibliography
 │   ├── linkage_map.md     # human-readable weather→commodity map
 │   └── linkage_map.json   # machine-readable version (used by pipeline)
