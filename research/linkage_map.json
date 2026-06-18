@@ -1,0 +1,494 @@
+[
+  {
+    "linkage_id": "brazil-frost-arabica-coffee",
+    "weather_event": "Frost / freeze",
+    "region": "Brazil — Minas Gerais / São Paulo arabica belt",
+    "commodity": ["Arabica coffee (KC)"],
+    "season_window": "May–August (Southern Hemisphere winter)",
+    "mechanism": "Temperatures below -2°C damage shoots and young trees; below -4°C can kill mature trees. Destroys current-season cherries and reduces future-year productive capacity as trees need 2–3 years to recover. Arabica is especially frost-sensitive vs. robusta.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "Immediate spike within hours/days of confirmed frost; multi-year supply tail (tree recovery 2–3 years)",
+    "magnitude_drivers": [
+      "% of arabica belt affected",
+      "minimum temperature reached vs. -2°C/-4°C thresholds",
+      "tree age and stage of development",
+      "prior-season drought stress (amplifies damage)",
+      "biennial cycle position (off-year = already reduced base)"
+    ],
+    "historical_examples": [
+      "July 1975 'Black Frost': destroyed ~70% of Brazilian trees; prices tripled over 18 months",
+      "June-July 1994 frost: arabica prices spiked ~300% over 12 months",
+      "July 20, 2021 frost: ICO composite +43.8% vs. Oct 2020; prices at 7-year high; supply pressure through 2022/23"
+    ],
+    "sources": ["bibliography:C1-1", "bibliography:C1-2", "bibliography:C1-3"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "brazil-drought-arabica-coffee",
+    "weather_event": "Drought / moisture deficit",
+    "region": "Brazil — Minas Gerais / São Paulo / Espírito Santo arabica belt",
+    "commodity": ["Arabica coffee (KC)"],
+    "season_window": "October–March (flowering and fruit set; Southern Hemisphere summer)",
+    "mechanism": "Water stress at flowering (Oct–Dec) causes flower drop, reducing fruit set for the following year's crop. Drought during cherry development (Jan–Mar) reduces bean size and weight. Often precedes and amplifies frost damage.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "2–6 months (impact on next crop becomes clear through USDA FAS and CONAB revisions)",
+    "magnitude_drivers": [
+      "rainfall deficit % vs. climatological normal",
+      "timing vs. flowering window",
+      "soil moisture depletion depth",
+      "biennial cycle position"
+    ],
+    "historical_examples": [
+      "2021: severe drought during flowering preceded the July 2021 frost, compounding the supply shock",
+      "2014/15: drought year cut production ~10%, contributing to multi-year bull run"
+    ],
+    "sources": ["bibliography:C1-1", "bibliography:C1-3"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "vietnam-drought-robusta-coffee",
+    "weather_event": "Drought / El Niño dry season extension",
+    "region": "Vietnam — Central Highlands (Dak Lak, Gia Lai, Lam Dong provinces)",
+    "commodity": ["Robusta coffee (RC/LIF)", "Arabica coffee (KC — substitution effect)"],
+    "season_window": "November–April (dry season; worst when El Niño extends drought into May)",
+    "mechanism": "Vietnam's Central Highlands receive 80%+ of annual rain during the wet season (May–Oct). El Niño reduces and delays wet-season onset, stressing coffee trees during dry season irrigation dependency. Vietnam = ~25% of global robusta supply.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "3–6 months before harvest impact becomes visible in export data",
+    "magnitude_drivers": [
+      "El Niño intensity (strong > weak)",
+      "irrigation water availability from reservoirs",
+      "% of Dak Lak province affected",
+      "crop age profile"
+    ],
+    "historical_examples": [
+      "2015/16 strong El Niño: Vietnam robusta production down ~10–15%; London robusta gained 20–30%",
+      "2023/24 El Niño: coffee production forecast -9% (ICO/ECB)"
+    ],
+    "sources": ["bibliography:C1-3", "bibliography:D2"],
+    "confidence": "medium-high"
+  },
+  {
+    "linkage_id": "west-africa-drought-cocoa",
+    "weather_event": "Drought / El Niño-driven dry spell / Harmattan winds",
+    "region": "Ivory Coast (Côte d'Ivoire) and Ghana — cocoa belt",
+    "commodity": ["Cocoa (CC — ICE NY)", "Cocoa (LCC — ICE Europe)"],
+    "season_window": "November–February (main crop mid-crop transition; Harmattan season; El Niño dry phase)",
+    "mechanism": "Harmattan winds from the Sahara desiccate pods and increase black pod fungal disease risk. El Niño correlates with reduced rainfall in West Africa Oct–Feb. Ivory Coast + Ghana = ~65% of global cocoa supply, making weather here uniquely high-impact.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "1–3 months (crop damage visible in quarterly ICCO and USDA FAS estimates)",
+    "magnitude_drivers": [
+      "% deviation from climatological rainfall (Nov–Feb)",
+      "Harmattan intensity and duration",
+      "El Niño state (strong El Niño = highest risk)",
+      "simultaneous rainfall excess in prior season (compounds disease pressure)"
+    ],
+    "historical_examples": [
+      "2023/24: excessive rain (Apr–Jun 2023, 2× 30-yr average → black pod) followed by El Niño drought (Nov 2023–Feb 2024); season production -24%; ICE cocoa hit record $10,000+/tonne",
+      "2015/16 El Niño: cocoa deficit and price spike"
+    ],
+    "sources": ["bibliography:C2-1", "bibliography:C2-2", "bibliography:C2-3", "bibliography:D2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "west-africa-excess-rain-cocoa-black-pod",
+    "weather_event": "Excessive rainfall / La Niña-enhanced wet season",
+    "region": "Ivory Coast and Ghana — cocoa belt",
+    "commodity": ["Cocoa (CC)", "Cocoa (LCC)"],
+    "season_window": "April–June (main crop development; rainy season)",
+    "mechanism": "Excessive moisture promotes Phytophthora megakarya (black pod disease), the leading cocoa disease pathogen. Pods rot on the tree; losses of 20–40% of crop in severe outbreaks. This damage materializes even before drought arrives in the same season.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "1–2 months (pods lost in May–June show up in Oct–Jan crop estimates)",
+    "magnitude_drivers": [
+      "rainfall anomaly % above normal during Apr–Jun",
+      "existing disease pressure in orchard",
+      "fungicide application access"
+    ],
+    "historical_examples": [
+      "2023: Apr–Jun rainfall >2× 30-year average → severe black pod → followed by El Niño drought; combined effect drove record prices"
+    ],
+    "sources": ["bibliography:C2-1", "bibliography:C2-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "brazil-center-south-drought-sugar",
+    "weather_event": "Drought / moisture deficit",
+    "region": "Brazil — São Paulo / Mato Grosso do Sul Center-South sugarcane belt",
+    "commodity": ["Raw sugar (SB — ICE NY)", "White sugar (LSU — ICE London)", "Ethanol (correlated)"],
+    "season_window": "October–March (crop development during the southern summer growth period)",
+    "mechanism": "Reduced rainfall cuts sucrose content (ATR) per tonne of cane and reduces total cane tonnage. Brazil Center-South = ~90% of Brazilian production and ~18–20% of global sugar supply. UNICA bi-weekly crush reports are the real-time monitor.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "2–4 months (UNICA reports confirm yield losses through crush season Apr–Nov)",
+    "magnitude_drivers": [
+      "rainfall deficit % vs. normal during Oct–Mar",
+      "reservoir levels for irrigation",
+      "CONAB / UNICA production estimate revisions"
+    ],
+    "historical_examples": [
+      "2020/21: drought in Center-South cut production estimates → contributed to SB rally from 12 to 20 cents (2020–2021)",
+      "2021: frost + drought combination in same season → compounded sugar and coffee bullishness"
+    ],
+    "sources": ["bibliography:C3-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "india-monsoon-deficit-sugar",
+    "weather_event": "Monsoon failure / rainfall deficit",
+    "region": "India — Maharashtra, Uttar Pradesh, Karnataka sugarcane belts",
+    "commodity": ["Raw sugar (SB)", "White sugar (LSU)"],
+    "season_window": "June–September (southwest monsoon critical for cane growth and reservoir recharge)",
+    "mechanism": "India is world's largest sugar producer and second-largest exporter. A deficient monsoon reduces cane yields in Maharashtra and UP and depletes irrigation reservoirs. Below-normal years frequently trigger Indian government export restrictions, tightening global supply.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "3–6 months (monsoon failure Jun–Sep → government export policy decision by Oct–Dec → market impact)",
+    "magnitude_drivers": [
+      "% of Long Period Average (LPA) monsoon rainfall",
+      "spatial distribution (Maharashtra is most critical cane state)",
+      "government political/domestic-inflation considerations",
+      "Brazil production as offset"
+    ],
+    "historical_examples": [
+      "2023/24: India imposed total sugar export ban → global raw sugar prices at multi-year highs",
+      "2022: deficient Maharashtra monsoon → export restrictions → NY raw sugar rally"
+    ],
+    "sources": ["bibliography:C3-1"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "florida-freeze-oj",
+    "weather_event": "Hard freeze / frost",
+    "region": "Florida — Indian River, Ridge, and Interior citrus districts",
+    "commodity": ["FCOJ (OJ — ICE NY)"],
+    "season_window": "December–February (Northern Hemisphere winter; trees most vulnerable when dormancy is broken by mid-winter warm spells before re-freezing)",
+    "mechanism": "Hard freeze below 28°F for >4 hours damages fruit, causing cell rupture and juice loss. Below 15°F kills trees. Florida produces 70–80% of US orange juice. Citrus greening (HLB disease) has already structurally reduced Florida production, so each freeze hits a smaller, more fragile base.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "Immediate (within hours of freeze confirmation); tree-kill events have multi-year tails",
+    "magnitude_drivers": [
+      "minimum temperature reached vs. 28°F / 15°F thresholds",
+      "duration of sub-28°F conditions",
+      "% of Florida citrus belt affected",
+      "crop development stage (green fruit more resilient than mature)",
+      "cumulative stress from HLB disease"
+    ],
+    "historical_examples": [
+      "1983–1985: freeze sequence devastated Florida production; FCOJ tripled",
+      "1989 freeze: production fell ~50%; prices spiked",
+      "2022/23 season: hurricane + freeze + HLB → 2022/23 crop smallest since 1936 (-61% yr/yr); FCOJ hit record 431.95 cents/lb Oct 2023"
+    ],
+    "sources": ["bibliography:C5-1"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "texas-drought-cotton",
+    "weather_event": "Drought / extreme heat",
+    "region": "USA — Texas High Plains (Lubbock), Rolling Plains; Mississippi Delta",
+    "commodity": ["Cotton (CT — ICE NY)"],
+    "season_window": "July–September (boll development and opening; critical water demand period)",
+    "mechanism": "Texas accounts for ~40% of US cotton area. Dryland cotton (no irrigation) in the High Plains is particularly vulnerable. Drought during boll development reduces boll count, weight, and fiber quality. Heat stress above 38°C during flowering causes blossom drop.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "1–3 months (USDA NASS weekly crop condition ratings deteriorate visibly; bale production estimates revised Aug–Nov)",
+    "magnitude_drivers": [
+      "D3–D4 drought coverage in Texas High Plains",
+      "% dryland vs. irrigated acreage affected",
+      "timing vs. boll development window (Jul–Sep)",
+      "Ogallala aquifer availability for irrigation"
+    ],
+    "historical_examples": [
+      "2011 Texas drought: US cotton production fell ~30%; ICE cotton spiked to record $2.27/lb in 2011",
+      "2022: severe Texas drought cut US production; cotton touched $1.20+/lb"
+    ],
+    "sources": ["bibliography:C4-1", "bibliography:C4-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "us-corn-belt-drought-heat-corn",
+    "weather_event": "Drought / heat stress",
+    "region": "USA — Iowa, Illinois, Indiana, Nebraska, Minnesota corn belt",
+    "commodity": ["Corn (ZC — CBOT)", "Ethanol (correlated)", "Corn-fed livestock (cattle, hogs)"],
+    "season_window": "July (VT–R2 pollination is the single most critical window; R3–R4 dough/dent also important)",
+    "mechanism": "Heat above 35°C and moisture deficit during pollination (silking) causes pollen desiccation and poor kernel set. Soil moisture anomalies in Iowa/Illinois explain 40–60% of corn yield variance. Production revisions appear in monthly WASDE and weekly crop progress.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "Days to 2 weeks (crop tours, NASS crop condition ratings, and WASDE Aug revisions confirm damage)",
+    "magnitude_drivers": [
+      "% of corn belt in D2–D4 drought at pollination time",
+      "maximum daily temperatures above 35°C during VT–R2",
+      "USDA G/E rating vs. 10-year average",
+      "sub-soil moisture reserves entering July",
+      "La Niña (amplifies risk in US corn belt)"
+    ],
+    "historical_examples": [
+      "2012: worst US drought since 1988; corn production -13%; CBOT corn +60% Jun–Aug",
+      "1988 drought: severe corn/soybean production shortfall; prices doubled",
+      "2023: localized Midwest drought in Jul → temporary price support despite large planted area"
+    ],
+    "sources": ["bibliography:B1-3", "bibliography:B2-1", "bibliography:D1"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "us-corn-belt-drought-heat-soybeans",
+    "weather_event": "Drought / heat stress",
+    "region": "USA — Iowa, Illinois, Indiana, Ohio soybean belt",
+    "commodity": ["Soybeans (ZS — CBOT)", "Soybean meal (ZM)", "Soybean oil (ZL)"],
+    "season_window": "August (R3 pod initiation through R5 seed fill is the critical window; peaks late July–mid August)",
+    "mechanism": "Soybeans are more drought-tolerant than corn but extremely sensitive during pod fill (R3–R5). Heat/drought in August reduces pod count, seed size, and oil content. Soybeans also respond to late-season August rain even after a dry July.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "Days to 4 weeks; USDA WASDE September report is the key confirmation",
+    "magnitude_drivers": [
+      "August soil moisture anomaly",
+      "Maximum temperatures during R3–R5",
+      "La Niña state (Argentine substitute supply context)"
+    ],
+    "historical_examples": [
+      "2012: corn and soybean production fell together; CBOT soybeans hit $17.94/bu record",
+      "2023: South American La Niña drought cut Argentine soybeans ~15% below initial estimates"
+    ],
+    "sources": ["bibliography:B1-3", "bibliography:B2-1", "bibliography:B2-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "argentina-la-nina-drought-soybeans",
+    "weather_event": "La Niña-driven drought",
+    "region": "Argentina — Pampas (Buenos Aires, Santa Fe, Córdoba) soy/corn belt",
+    "commodity": ["Soybeans (ZS — CBOT)", "Soybean meal (ZM)", "Soybean oil (ZL)", "Corn (ZC — CBOT)"],
+    "season_window": "November–March (Southern Hemisphere growing season; peak soy sensitivity Dec–Feb)",
+    "mechanism": "La Niña brings below-normal rainfall to the Pampas, reducing yields for the world's largest soybean meal/oil exporter. Argentina also exports corn heavily. La Niña-driven droughts here have increasingly defined global oilseed balances.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "1–3 months (Argentine crop estimates revised through USDA FAS attaché reports Nov–Mar; confirmed in WASDE)",
+    "magnitude_drivers": [
+      "La Niña intensity (strong > moderate > weak)",
+      "% of Pampas in drought at planting and grain fill",
+      "weather in prior US season (determines carryover stock buffer)"
+    ],
+    "historical_examples": [
+      "2021/22: strong La Niña → Argentine soy production -15% below initial WASDE → CBOT beans sustained above $14/bu",
+      "2022/23: third consecutive La Niña; Argentine production worst in decades (25–27 MMT vs. ~50 MMT average)"
+    ],
+    "sources": ["bibliography:B2-2", "bibliography:D1", "bibliography:D4"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "black-sea-wheat-drought-heat",
+    "weather_event": "Drought / heat stress during heading and grain fill",
+    "region": "Russia (Volga, Krasnodar, Stavropol), Ukraine (Odessa, Kharkiv, Zaporizhzhia regions)",
+    "commodity": ["Wheat (ZW — CBOT)", "Wheat (MATIF Paris — MWE)"],
+    "season_window": "May–July (winter wheat heading and grain fill; spring wheat analogous period May–Aug)",
+    "mechanism": "Black Sea region supplies ~28–32% of global wheat exports. Heat/drought during heading and grain fill reduces grain weight (test weight) and total yield. Russian export bans (2010, 2022) compound the supply shock.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "2–6 weeks (early crop tours and satellite yield estimates → USDA WASDE revisions in Jun–Jul WASDE)",
+    "magnitude_drivers": [
+      "% of Russian/Ukrainian wheat area in drought",
+      "peak temperatures vs. 30°C stress threshold during heading",
+      "likelihood of export restrictions (geopolitical overlay)",
+      "EU and other exporter crops as offset"
+    ],
+    "historical_examples": [
+      "2010: Russia drought → export ban → CBOT wheat +80% in 3 months",
+      "2022: Ukraine war + drought fears → wheat hit 14-year high $13.64/bu Mar 2022",
+      "2024: localized Russian drought concerns → wheat support in spring"
+    ],
+    "sources": ["bibliography:B3-1", "bibliography:B3-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "us-plains-drought-wheat",
+    "weather_event": "Drought / dry topsoil at planting and green-up",
+    "region": "USA — Kansas, Oklahoma, Texas (winter wheat); Montana, North Dakota (spring wheat)",
+    "commodity": ["Winter wheat (ZW — CBOT)", "Spring wheat (MWE — Minneapolis)"],
+    "season_window": "October–November (planting), February–April (green-up), May–June (heading)",
+    "mechanism": "Winter wheat requires adequate soil moisture for germination (Oct) and tillering in spring. Drought at green-up reduces tiller count; heat/dry at heading reduces kernel weight. US accounts for ~10% of global wheat exports but provides price discovery for global benchmark.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "Weeks to 2 months; USDA NASS weekly winter wheat condition ratings are the real-time monitor",
+    "magnitude_drivers": [
+      "% of Kansas/Oklahoma winter wheat in D2–D4 drought at green-up",
+      "Top-soil and sub-soil moisture ratings (NASS weekly)",
+      "G/E rating at heading vs. historical average"
+    ],
+    "historical_examples": [
+      "2022: US winter wheat G/E % at 30%+ below average; combined with Ukraine war → prices >$12/bu",
+      "2023: Texas/Oklahoma winter wheat abandoned acreage 40-year high due to drought"
+    ],
+    "sources": ["bibliography:B1-2", "bibliography:C4-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "gulf-mexico-hurricane-crude-oil-gas",
+    "weather_event": "Tropical cyclone (Category 3–5) / Gulf of Mexico landfalling hurricane",
+    "region": "Gulf of Mexico (offshore platforms), Louisiana/Texas Gulf Coast (refineries, pipelines, LNG terminals)",
+    "commodity": ["WTI crude (CL)", "Gasoline/RBOB (RB)", "Heating oil/ULSD (HO)", "US natural gas (NG — Henry Hub)"],
+    "season_window": "June–November (Atlantic hurricane season; peak activity late August–October)",
+    "mechanism": "~17% of US crude production and ~45% of refining capacity concentrated on the Gulf Coast. Cat 3+ hurricanes force offshore platform evacuations (shut-in production), damage refineries, and disrupt pipeline flow. Recovery takes 1–3 weeks for moderate events; months for direct refinery hits.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "Immediate (futures trade on track, then 1–3 weeks for physical recovery)",
+    "magnitude_drivers": [
+      "Saffir-Simpson category at time of GOM platform passage",
+      "Track relative to oil production platforms vs. refinery row",
+      "Pre-storm inventory levels and spare refining capacity",
+      "Deepwater vs. shallow-water platform mix"
+    ],
+    "historical_examples": [
+      "Katrina 2005: GOM crude shut-in ~1.5M b/d; WTI spiked above $70/bbl; refinery damage lasted months",
+      "Ida 2021: 96% of GOM crude shut in; 1.6M b/d refining offline; one refinery permanently closed",
+      "Harvey 2017: minimal offshore shut-in but catastrophic refinery flooding in Houston → gasoline +30% in weeks"
+    ],
+    "sources": ["bibliography:A2-1", "bibliography:A2-2", "bibliography:A2-3"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "us-cold-snap-natural-gas",
+    "weather_event": "Cold snap / polar vortex intrusion / atmospheric blocking",
+    "region": "USA — Northeast, Midwest, South-Central (Texas/Oklahoma)",
+    "commodity": ["US natural gas (NG — Henry Hub)", "Power (ERCOT, PJM, ISO-NE)", "Heating oil (HO — NYMEX)"],
+    "season_window": "November–March (heating season; polar vortex typically Dec–Feb)",
+    "mechanism": "Cold snaps drive sharp HDD anomalies above normal, pulling storage inventories faster than expected. The 2021 Texas freeze demonstrated that demand can exceed infrastructure capability, causing spot price spikes to thousands of dollars/MMBtu. Power demand also surges, tightening the gas-power nexus.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "Immediate (7–10 day weather models price in the event; spot/prompt prices spike during event)",
+    "magnitude_drivers": [
+      "HDD departure from 10-year normal (NOAA CPC degree day)",
+      "Duration of cold event (1 day vs. 1–2 week blocking pattern)",
+      "Storage surplus/deficit vs. 5-year average going into the event",
+      "Infrastructure freeze-off risk (Texas/Permian = highest)",
+      "LNG export queue reducing domestic supply buffer"
+    ],
+    "historical_examples": [
+      "February 2021 Winter Storm Uri: Henry Hub spot briefly >$1,000/MMBtu in some locations; Texas power prices to $9,000/MWh",
+      "December 2022 Winter Storm Elliott: HH spot to $22/MMBtu; power prices spiked across northeast",
+      "January 2014 polar vortex: HH spot to $6–8/MMBtu; 7-year high"
+    ],
+    "sources": ["bibliography:A1-1", "bibliography:A1-2", "bibliography:A1-3", "bibliography:D5"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "summer-heat-dome-power-gas",
+    "weather_event": "Heat dome / extreme heat event",
+    "region": "USA — Western states (CA/WA/OR), Texas, Midwest; Europe",
+    "commodity": ["Power (CAISO, ERCOT, MISO — regional)", "US natural gas (NG)", "European TTF gas (when European)"],
+    "season_window": "June–September (cooling season; peak July–August)",
+    "mechanism": "Heat domes drive anomalous CDD accumulation, sharply increasing power demand for cooling. Natural gas-fired generation absorbs the bulk of incremental demand in the US (and Europe increasingly). Extended heat events draw down gas in storage and tighten summer balances.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "Immediate in power (same-day); 3–7 days in gas futures as storage draw expectations are revised",
+    "magnitude_drivers": [
+      "CDD departure from 10-year normal (NOAA CPC)",
+      "Duration of event (1 week vs. month-long pattern)",
+      "Geographic concentration over high-population demand centers",
+      "Starting storage level vs. 5-year average"
+    ],
+    "historical_examples": [
+      "June 2021 Pacific Northwest heat dome: Seattle hit 108°F; CAISO grid stress; power prices at records",
+      "June 2023 Texas heat: ERCOT demand records; Henry Hub summer strip rally",
+      "Summer 2022 European heat: TTF gas supported by heat demand + reduced hydro"
+    ],
+    "sources": ["bibliography:A1-1", "bibliography:A1-2", "bibliography:A1-4"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "enso-el-nino-cross-commodity",
+    "weather_event": "El Niño (positive ENSO anomaly, ONI ≥ +0.5°C sustained)",
+    "region": "Global — multi-region teleconnections",
+    "commodity": ["Arabica coffee (KC)", "Robusta coffee (RC)", "Cocoa (CC)", "Raw sugar (SB)", "Corn (ZC)", "Soybeans (ZS)", "Wheat (ZW)", "LNG/natural gas (via Panama Canal)"],
+    "season_window": "Active when ONI ≥ +0.5°C for 3+ consecutive months; strongest impacts in NH winter / SH summer",
+    "mechanism": "El Niño shifts global rainfall and temperature patterns: drought in SE Asia (Vietnam → robusta), Australia, South Asia (India → monsoon risk), and parts of South America; wetter in East Africa and eastern South America. Reduces Panama Canal water levels, restricting LNG/grain transits.",
+    "expected_price_direction": "bullish for coffee, cocoa, sugar (via India/supply constraint), LNG freight; context-dependent for grains",
+    "typical_lead_lag": "6–18 months from ONI peak to full crop impact; Canal restrictions appear within 1–3 months of Gatun Lake decline",
+    "magnitude_drivers": [
+      "ONI peak magnitude (strong >1.5°C vs. moderate 0.9–1.5°C vs. weak 0.5–0.9°C)",
+      "Duration of event (seasons)",
+      "Phase interaction with IOD (positive IOD amplifies El Niño impacts)",
+      "Starting conditions in affected regions (drought pre-conditioning)"
+    ],
+    "historical_examples": [
+      "2015/16 strong El Niño: widespread coffee, cocoa, sugar, grain impacts globally",
+      "2023/24: El Niño → cocoa record prices; Panama Canal restrictions; coffee/sugar pressure",
+      "1997/98 super El Niño: one of most impactful commodity weather events on record"
+    ],
+    "sources": ["bibliography:D1", "bibliography:D2", "bibliography:D3", "bibliography:D4", "bibliography:A4-1", "bibliography:A4-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "enso-la-nina-cross-commodity",
+    "weather_event": "La Niña (negative ENSO anomaly, ONI ≤ -0.5°C sustained)",
+    "region": "Global — opposite teleconnection pattern from El Niño",
+    "commodity": ["Soybeans (ZS)", "Corn (ZC)", "Wheat (ZW)", "Sugar (SB — via Australia)", "Coal/energy (via Australia)"],
+    "season_window": "Active when ONI ≤ -0.5°C for 3+ consecutive months",
+    "mechanism": "La Niña brings drought to Argentina/southern Brazil (key soy/corn) and parts of East Africa; above-normal rainfall to SE Asia, Australia, and Bangladesh. Australian wheat and coal export capacity is affected by flooding. Argentina/Brazil La Niña droughts repeatedly reset global oilseed balances.",
+    "expected_price_direction": "bullish for soybeans, corn, Argentine-sensitive crops; bearish for West Africa cocoa/coffee via wetter conditions",
+    "typical_lead_lag": "1–4 months from ONI confirmation to crop-level impact",
+    "magnitude_drivers": [
+      "ONI trough magnitude",
+      "Australian rainfall anomaly (flood risk for Queensland coal/wheat)",
+      "Pampas drought severity (Argentina soy/corn most impactful)"
+    ],
+    "historical_examples": [
+      "2021/22: La Niña → Argentine soy -15% below initial estimates",
+      "2022/23: third consecutive La Niña; Argentine production worst in decades; CBOT beans >$15/bu",
+      "2010/11: Australian flooding cut coal and wheat exports; global wheat price spike"
+    ],
+    "sources": ["bibliography:D1", "bibliography:D4", "bibliography:B2-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "panama-canal-drought-lng-shipping",
+    "weather_event": "Drought / low Gatun Lake water levels (driven by El Niño or regional dry conditions)",
+    "region": "Panama — Gatun Lake / Canal watershed",
+    "commodity": ["LNG (US export → Asia price spread; JKM vs. Henry Hub)", "Grain freight (corn, soybeans: US Gulf → Asia)", "Coal freight"],
+    "season_window": "Dry season amplified by El Niño: October–April; worst impacts when El Niño peaks in NH winter",
+    "mechanism": "Canal water level determines the maximum vessel draft. Below a threshold, the Canal Authority cuts daily transits and requires ships to reduce cargo load (lightening). LNG carriers unable to transit in ballast divert via Suez or Cape of Good Hope, adding 10–14 days and $1–3M per voyage.",
+    "expected_price_direction": "bullish for US LNG export spot freight premium; bearish for US grain export competitiveness (higher freight costs); JKM/HH spread widens",
+    "typical_lead_lag": "Gatun Lake levels visible 2–4 weeks before Canal Authority announces restrictions; freight market prices in immediately",
+    "magnitude_drivers": [
+      "Gatun Lake level vs. restriction threshold (24–24.5m)",
+      "El Niño intensity",
+      "Proportion of LNG vs. grain vs. container traffic affected",
+      "Alternative route capacity (Suez Canal, Cape route)"
+    ],
+    "historical_examples": [
+      "2023/24: daily transits cut 36→18; LNG transits -66–73%; US grain freight costs +30%; auction slots for LNG vessels reached $4M",
+      "Carbon Brief confirmed 2023 drought was El Niño-driven and 'unlikely without El Niño'"
+    ],
+    "sources": ["bibliography:A4-1", "bibliography:A4-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "mississippi-river-low-water-grains",
+    "weather_event": "Drought / low river water levels",
+    "region": "USA — Lower Mississippi River (Memphis to New Orleans/Baton Rouge)",
+    "commodity": ["Corn (ZC — CBOT)", "Soybeans (ZS — CBOT)", "Wheat (ZW)", "Fertilizer (MOP, urea — upbound barges)"],
+    "season_window": "August–December (peak downbound grain export season coincides with harvest; worst if drought continues from summer)",
+    "mechanism": "The Mississippi River system handles ~60% of US grain exports. Low water forces barges to reduce load, increasing the number of trips (cost per bushel) or causing delays. Basis widens at interior elevators; Gulf export premiums increase. Fertilizer and ethanol movements also disrupted.",
+    "expected_price_direction": "bullish for grain basis vs. futures; bearish for US export competitiveness vs. Brazil/Argentina; net modestly bullish for futures if persistent",
+    "typical_lead_lag": "2–4 weeks from river stage decline to barge rate spikes; AFBF and BTS data confirm within monthly reports",
+    "magnitude_drivers": [
+      "River stage at Memphis and Cairo vs. historical lows",
+      "Duration of low water (weeks vs. months)",
+      "Harvest size and export demand",
+      "Year 3 of consecutive drought = amplified infrastructure stress (2024 example)"
+    ],
+    "historical_examples": [
+      "2022: barge rates 2× 2021 peak; grain exports -3.9% = $565M loss",
+      "2023: second consecutive year; rates 28–51% above 2021",
+      "2024: third consecutive year; structural risk now being repriced by market"
+    ],
+    "sources": ["bibliography:A3-1", "bibliography:A3-2"],
+    "confidence": "high"
+  },
+  {
+    "linkage_id": "nao-negative-european-gas-demand",
+    "weather_event": "Negative NAO phase / atmospheric blocking / cold European winter",
+    "region": "Northwestern Europe (UK, Germany, France, Benelux) and US Northeast",
+    "commodity": ["European natural gas (TTF)", "UK natural gas (NBP)", "European power (EEX, Epex)", "US Northeast heating oil (HO)"],
+    "season_window": "November–March (heating season; blocking patterns most impactful Jan–Feb)",
+    "mechanism": "Negative NAO brings high-pressure blocking over Greenland, displacing the Atlantic jet stream southward and allowing cold Arctic/Siberian air to penetrate Europe and the US Northeast. Heating demand surges above seasonal norms. If storage is already low (post-summer or war-disrupted), the price response is amplified.",
+    "expected_price_direction": "bullish",
+    "typical_lead_lag": "1–2 weeks (weather models price in the blocking 7–14 days ahead; spot prices move during event)",
+    "magnitude_drivers": [
+      "NAO index value (more negative = stronger cold response)",
+      "Duration of blocking pattern",
+      "European storage inventory surplus/deficit vs. 5-year average",
+      "LNG import availability as swing supply"
+    ],
+    "historical_examples": [
+      "Winter 2009/10: strongly negative NAO; severe European cold; TTF and NBP price spikes",
+      "February 2018 'Beast from the East': extreme cold snap driven by sudden stratospheric warming → UK/European gas spikes",
+      "Winter 2022/23: post-Ukraine-war storage anxieties amplified any cold event"
+    ],
+    "sources": ["bibliography:D5", "bibliography:A1-2"],
+    "confidence": "medium-high"
+  }
+]

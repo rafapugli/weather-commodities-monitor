@@ -1,0 +1,222 @@
+# ============================================================
+# Weather Commodities Monitor — Relevance Scoring Rubric
+# ============================================================
+# This file defines how raw weather events are scored 0–100
+# and mapped to alert tiers. Edit weights and thresholds to
+# tune the system to your risk tolerance.
+#
+# All weights must sum to 1.0.
+# ============================================================
+
+# ------------------------------------------------------------
+# SCORING FACTORS & WEIGHTS
+# ------------------------------------------------------------
+scoring_factors:
+  commodity_materiality:
+    weight: 0.25
+    description: >
+      How directly and broadly does this weather event expose tradeable
+      commodities? Measured by: number of commodities at risk × market
+      size × degree of linkage from the linkage_map.
+    scoring_guide:
+      20: "Vague or very indirect exposure (e.g., weather in a minor producing region)"
+      40: "Single minor commodity or marginal exposure to major commodity"
+      60: "Clear single major commodity exposure (e.g., corn in secondary state)"
+      80: "Clear exposure for major commodity in a key region (e.g., corn in Iowa)"
+      100: "Multiple major tradeable commodities with high-confidence linkage (e.g., Gulf hurricane → crude + gasoline + nat gas)"
+
+  severity_anomaly:
+    weight: 0.20
+    description: >
+      How severe is this event relative to climatological norms?
+      Compare vs. historical percentiles: e.g., temperature anomaly in σ,
+      rainfall deficit as % of normal, drought monitor tier, storm category.
+    scoring_guide:
+      20: "Within 1σ of normal / D0 drought / Cat 1 or below tropical storm"
+      40: "1–1.5σ anomaly / D1 drought / moderate event"
+      60: "1.5–2σ anomaly / D2 drought / Cat 2 storm"
+      80: "2–2.5σ anomaly / D3 drought / Cat 3 storm / top 10% historical"
+      100: "≥2.5σ / D4 drought / Cat 4–5 / top 5% historical or record-setting"
+
+  timing_phenology:
+    weight: 0.15
+    description: >
+      Does the event hit a critical phenological or seasonal window?
+      Uses the season_window field in the linkage_map.
+      Maximum score when event occurs at peak sensitivity; zero outside window.
+    scoring_guide:
+      0:   "Event occurs outside any mapped sensitivity window"
+      25:  "Shoulder of a sensitivity window (pre- or post-peak)"
+      50:  "Moderate sensitivity window (e.g., 4–6 weeks before peak)"
+      75:  "High-sensitivity window (e.g., 1–2 weeks before peak)"
+      100: "Direct hit on peak sensitivity window (e.g., Brazil frost in July; corn pollination heat in July; Florida freeze Dec–Jan)"
+
+  surprise_priced_in:
+    weight: 0.15
+    description: >
+      How much new information does this event contain vs. what is already
+      discounted into prices? High surprise = not in consensus forecast or
+      contradicts prevailing outlook. Low surprise = event already anticipated.
+    scoring_guide:
+      10: "Fully anticipated; CPC outlook flagged this weeks ago; already priced in"
+      30: "Partially anticipated; at the expected end of the forecast range"
+      50: "Neutral; some uncertainty remained; consistent with median forecast"
+      70: "Somewhat surprising; beyond median forecast; moderate new information"
+      90: "High surprise; beyond 75th percentile forecast; significant new information"
+      100: "Complete surprise; not in any forecast; Black Swan-class weather event"
+
+  geographic_concentration:
+    weight: 0.10
+    description: >
+      What share of global or regional supply is exposed?
+      Cross-reference with known production share from linkage_map.
+    scoring_guide:
+      20: "< 5% of global supply at risk"
+      40: "5–10% of global supply"
+      60: "10–20% of global supply"
+      80: "20–40% of global supply (e.g., Ivory Coast + Ghana cocoa; Brazil arabica)"
+      100: "> 40% of global supply or sole alternative supplier also stressed"
+
+  source_credibility_corroboration:
+    weight: 0.10
+    description: >
+      Quality of the sources reporting + number of independent confirmations.
+      Tier 1 sources score higher; multiple independent Tier 1/2 sources = max.
+    scoring_guide:
+      20: "Single Tier 3 source only"
+      40: "Single Tier 2 source (no official confirmation)"
+      60: "Single Tier 1 source (official agency)"
+      80: "Two independent sources (at least one Tier 1)"
+      100: "Three or more independent sources including multiple Tier 1 (e.g., NOAA + EIA + Reuters)"
+
+  persistence_trend:
+    weight: 0.05
+    description: >
+      Is this a one-off event or part of a developing/entrenched pattern?
+      Developing/multi-week events score higher.
+    scoring_guide:
+      20: "Single 24-hour event with no recurrence expected"
+      40: "Event expected to last 2–4 days"
+      60: "Developing pattern expected to last 1–2 weeks"
+      80: "Entrenched pattern lasting 2–4 weeks (e.g., ridge of high pressure; drought deepening)"
+      100: "Seasonal-scale climate anomaly (e.g., La Niña drought; El Niño-driven multi-month deficit)"
+
+# ------------------------------------------------------------
+# COMPOSITE SCORE → ALERT TIER MAPPING
+# ------------------------------------------------------------
+alert_tiers:
+  Critical:
+    score_range: [85, 100]
+    action: "immediate_email_alert"
+    description: >
+      High-confidence, high-materiality event with significant new information.
+      Send alert immediately, regardless of time of day.
+
+  High:
+    score_range: [70, 84]
+    action: "email_alert"
+    description: >
+      Meaningful event with clear commodity linkage and material surprise.
+      Send alert within the next scheduled check (≤ 1 hour).
+
+  Medium:
+    score_range: [45, 69]
+    action: "dashboard_plus_daily_digest"
+    description: >
+      Relevant event worth watching but not yet actionable alone.
+      Include in next daily digest email; display on dashboard.
+
+  Low:
+    score_range: [20, 44]
+    action: "dashboard_only"
+    description: >
+      Marginally relevant. Logged and shown on dashboard; no alert.
+
+  Noise:
+    score_range: [0, 19]
+    action: "log_only"
+    description: >
+      Below relevance threshold. Stored in raw event log; not surfaced.
+
+# ------------------------------------------------------------
+# DEDUPLICATION & CLUSTERING SETTINGS
+# ------------------------------------------------------------
+deduplication:
+  # Time window within which events covering the same region + event_type
+  # are clustered into a single record (rather than creating duplicates)
+  cluster_window_hours: 24
+
+  # Similarity fields used for clustering (all must match for cluster)
+  cluster_on:
+    - event_type
+    - region  # normalized to linkage_map region names
+    - commodity_primary  # first commodity in commodities_affected[]
+
+  # After this many hours without new corroborating sources, mark status
+  # as 'stale' (keep on dashboard but depress display priority)
+  stale_after_hours: 72
+
+# ------------------------------------------------------------
+# EVENT LIFECYCLE STATES
+# ------------------------------------------------------------
+lifecycle_states:
+  new:
+    description: "First detection; fewer than 2 independent sources; unconfirmed"
+  developing:
+    description: "2+ sources; event ongoing; score may be updating"
+  peaking:
+    description: "Event at maximum intensity; multiple sources corroborating"
+  resolved:
+    description: "Event ended or weather pattern changed; supply impact being assessed"
+
+# ------------------------------------------------------------
+# SCORING OVERRIDE RULES
+# Certain event combinations auto-elevate tier regardless of composite score.
+# These represent known high-impact pattern templates.
+# ------------------------------------------------------------
+override_rules:
+  - name: "Brazil_July_frost_arabica"
+    condition: "event_type == 'frost' AND 'Brazil' in region AND month in [6,7,8]"
+    minimum_tier: "High"
+    rationale: "Historical precedent: any Brazil frost in SH winter warrants at minimum High alert"
+
+  - name: "Gulf_Cat3plus_hurricane"
+    condition: "event_type == 'tropical_cyclone' AND 'Gulf_of_Mexico' in region AND category >= 3"
+    minimum_tier: "Critical"
+    rationale: "Cat 3+ entering Gulf = immediate energy infrastructure risk; always Critical"
+
+  - name: "Florida_hard_freeze"
+    condition: "event_type == 'freeze' AND 'Florida' in region AND temp_min_f <= 28 AND duration_hours >= 4"
+    minimum_tier: "High"
+    rationale: "Hard freeze threshold for citrus; immediate FCOJ price impact"
+
+  - name: "Strong_El_Nino_onset"
+    condition: "event_type == 'ENSO_update' AND oni_value >= 1.5"
+    minimum_tier: "High"
+    rationale: "Strong El Niño triggers cross-commodity risk across coffee, cocoa, sugar, LNG shipping"
+
+  - name: "Argentina_Pampas_drought_growing_season"
+    condition: "event_type == 'drought' AND 'Argentina' in region AND month in [11,12,1,2,3]"
+    minimum_tier: "Medium"
+    rationale: "Argentine growing season drought always earns dashboard attention"
+
+# ------------------------------------------------------------
+# ALERT DEDUPLICATION
+# Prevent the same event from generating repeat alerts
+# ------------------------------------------------------------
+alert_dedup:
+  # Don't re-alert the same event_id within this window (hours)
+  # unless composite score increases by at least score_escalation_threshold
+  cooldown_hours: 4
+  score_escalation_threshold: 10
+
+# ------------------------------------------------------------
+# DAILY DIGEST SETTINGS
+# ------------------------------------------------------------
+digest:
+  enabled: true
+  send_time: "07:00"  # Local time; configure timezone in .env
+  timezone: "America/New_York"
+  include_tiers: ["Medium", "High", "Critical"]
+  include_developing_watchlist: true
+  max_events: 20  # Maximum events included in digest (sorted by score desc)

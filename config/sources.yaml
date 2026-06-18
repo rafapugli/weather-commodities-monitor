@@ -1,0 +1,574 @@
+# ============================================================
+# Weather Commodities Monitor — Source Registry
+# ============================================================
+# USER APPROVAL REQUIRED before live ingestion is enabled.
+# Set enabled: true only after reviewing this file.
+#
+# Reliability tiers:
+#   1 = Official agency / peer-reviewed / exchange data — highest trust
+#   2 = Established specialist analyst / credentialed meteorologist — strong track record
+#   3 = Useful supplementary / community / social — verify against Tier 1/2 before acting
+#
+# Access methods:
+#   api      = official REST/JSON/CSV API
+#   rss      = RSS/Atom feed
+#   html     = structured HTML scrape (check robots.txt first; respect ToS)
+#   youtube  = YouTube transcript via yt-dlp (only public videos)
+#   x        = X/Twitter API v2 (requires bearer token)
+#
+# ============================================================
+
+# ------------------------------------------------------------
+# SECTION 1 — OFFICIAL METEOROLOGICAL AGENCIES & MODELS
+# Reliability Tier 1. Authoritative, free, real-time data.
+# ------------------------------------------------------------
+
+- name: "NOAA Climate Prediction Center — ENSO/ONI"
+  type: "official_agency"
+  url: "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php"
+  access_method: "html"
+  topics: ["ENSO", "El_Nino", "La_Nina", "ONI", "seasonal_outlook"]
+  regions: ["global"]
+  update_cadence: "monthly"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    The Oceanic Niño Index (ONI) — the standard ENSO benchmark.
+    Updated monthly; triggers cross-commodity risk assessment across
+    coffee, cocoa, sugar, grains, and Panama Canal shipping.
+    Also check: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/
+
+- name: "NOAA CPC — Seasonal Outlooks (temperature and precipitation)"
+  type: "official_agency"
+  url: "https://www.cpc.ncep.noaa.gov/products/predictions/multi_season/13_seasonal_outlooks/color/churchill.html"
+  access_method: "html"
+  topics: ["seasonal_outlook", "temperature", "precipitation", "drought"]
+  regions: ["US", "global"]
+  update_cadence: "monthly"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    Monthly seasonal outlooks (1–13 months) for temperature and precipitation probability.
+    Key input for forward-looking crop and energy weather risk.
+    Also fetch: https://www.cpc.ncep.noaa.gov/products/forecasts/
+
+- name: "NOAA CPC — Degree Days (weekly HDD/CDD)"
+  type: "official_agency"
+  url: "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/cdus/degree_days/"
+  access_method: "html"
+  topics: ["HDD", "CDD", "heating_demand", "cooling_demand", "natural_gas"]
+  regions: ["US"]
+  update_cadence: "weekly"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    Weekly HDD and CDD by US Census region vs. 10-year normals and prior year.
+    Primary real-time signal for US natural gas and power demand weather impact.
+    Text file: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/cdus/degree_days/hfstwpws.txt
+
+- name: "NOAA CPC — US Drought Monitor (weekly)"
+  type: "official_agency"
+  url: "https://droughtmonitor.unl.edu/CurrentMap/StateDroughtMonitor.aspx?conus"
+  access_method: "api"
+  topics: ["drought", "soil_moisture", "corn", "soybeans", "cotton", "wheat"]
+  regions: ["US"]
+  update_cadence: "weekly"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    Weekly US Drought Monitor (D0–D4). JSON API available:
+    https://usdm.climate.gov/api/
+    Provides % of commodity area in each drought tier — directly feeds scoring.
+    Cross-reference with USDA NASS crop progress reports.
+
+- name: "NOAA CPC — North Atlantic Oscillation (NAO) index"
+  type: "official_agency"
+  url: "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/pna/nao.shtml"
+  access_method: "html"
+  topics: ["NAO", "European_demand", "blocking", "cold_snap"]
+  regions: ["Europe", "US_Northeast"]
+  update_cadence: "daily"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    Daily NAO index. Negative values → cold blocking → European gas/power and US heating demand spikes.
+    Daily index text: https://www.cpc.ncep.noaa.gov/products/precip/CWlink/pna/norm.nao.monthly.b5001.current.ascii.table
+
+- name: "NOAA NHC — National Hurricane Center (Atlantic/Eastern Pacific)"
+  type: "official_agency"
+  url: "https://www.nhc.noaa.gov/"
+  access_method: "rss"
+  topics: ["hurricane", "tropical_storm", "tropical_cyclone", "Gulf_energy", "Caribbean"]
+  regions: ["Gulf_of_Mexico", "Atlantic", "Caribbean", "Eastern_Pacific"]
+  update_cadence: "continuous (active storm) / daily (off-season)"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    RSS feeds for active storms:
+    Atlantic: https://www.nhc.noaa.gov/index-at.xml
+    Eastern Pacific: https://www.nhc.noaa.gov/index-ep.xml
+    Trigger Gulf energy shut-in risk assessment for any storm entering Gulf with Cat 1+ potential.
+    Check 5-day track and intensity forecasts for track toward production areas.
+
+- name: "EIA — Short-Term Energy Outlook (STEO, monthly)"
+  type: "official_agency"
+  url: "https://www.eia.gov/outlooks/steo/"
+  access_method: "html"
+  topics: ["natural_gas", "crude_oil", "power", "HDD", "CDD", "weather_assumptions"]
+  regions: ["US"]
+  update_cadence: "monthly"
+  reliability_tier: 1
+  enabled: false  # skipping — monthly cadence; add later if wanted
+  notes: >
+    EIA monthly STEO contains explicit weather assumption tables (HDD/CDD vs. 10-yr normal).
+    Primary consensus anchor for energy demand weather assumptions.
+    PDF: https://www.eia.gov/outlooks/steo/pdf/steo_full.pdf
+
+- name: "EIA — Today in Energy (energy weather events)"
+  type: "official_agency"
+  url: "https://www.eia.gov/todayinenergy/"
+  access_method: "rss"
+  topics: ["natural_gas", "crude_oil", "hurricane", "cold_snap", "heat_dome", "river_levels"]
+  regions: ["US", "global"]
+  update_cadence: "daily (when relevant)"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    RSS: https://www.eia.gov/rss/todayinenergy.xml
+    EIA publishes weather-related energy analysis within 1–3 days of major events.
+    Excellent for confirming and contextualizing storm shut-ins, cold snaps.
+
+- name: "USDA WASDE — World Agricultural Supply and Demand Estimates"
+  type: "official_agency"
+  url: "https://www.usda.gov/oce/commodity/wasde/"
+  access_method: "html"
+  topics: ["corn", "soybeans", "wheat", "cotton", "sugar", "coffee", "supply_demand"]
+  regions: ["global", "US", "Brazil", "Argentina", "Russia", "Ukraine"]
+  update_cadence: "monthly (second Friday of each month)"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    The most watched agricultural scheduled release globally.
+    Each WASDE revision reflects USDA's official response to weather impacts.
+    Previous reports: https://www.usda.gov/oce/commodity/wasde/wasde_previous.html
+
+- name: "USDA NASS — National Crop Progress (weekly)"
+  type: "official_agency"
+  url: "https://www.nass.usda.gov/Publications/National_Crop_Progress/"
+  access_method: "html"
+  topics: ["corn", "soybeans", "wheat", "cotton", "crop_condition", "Good_Excellent_rating"]
+  regions: ["US"]
+  update_cadence: "weekly (Monday 3PM ET, April–November)"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    Weekly G/E (Good/Excellent) ratings by state for major US crops.
+    The primary early-warning signal for deteriorating crop weather conditions.
+    Downloadable CSV: https://www.nass.usda.gov/Charts_and_Maps/Crop_Progress_&_Condition/index.php
+
+- name: "USDA FAS — Production Estimate and Crop Assessment (PECAD) alerts"
+  type: "official_agency"
+  url: "https://ipad.fas.usda.gov/pages/highlights.aspx"
+  access_method: "html"
+  topics: ["production_estimate", "satellite", "NDVI", "Brazil", "Argentina", "Ukraine", "Australia"]
+  regions: ["global"]
+  update_cadence: "weekly/as_needed"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    USDA FAS PECAD uses satellite imagery (NDVI) and field reports to monitor
+    global crop conditions in near-real-time. Highlights page publishes weather alerts.
+
+- name: "Open-Meteo API — Global Weather Forecast + Historical"
+  type: "data_api"
+  url: "https://open-meteo.com/"
+  access_method: "api"
+  topics: ["temperature", "precipitation", "soil_moisture", "wind", "ENSO_teleconnections"]
+  regions: ["global"]
+  update_cadence: "hourly"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    Free, no-key-required API (non-commercial use). Access to:
+    - 16-day forecast from NOAA GFS, ECMWF, DWD ICON
+    - Historical data from 1940 (ERA5 reanalysis)
+    - Soil moisture variables relevant to crop stress
+    API docs: https://open-meteo.com/en/docs
+    Use to pull point-based weather for key commodity regions (e.g., Iowa, Minas Gerais, Ivory Coast).
+
+- name: "NOAA NCEI — Climate Data Online (CDO) API"
+  type: "data_api"
+  url: "https://www.ncdc.noaa.gov/cdo-web/api/v2/"
+  access_method: "api"
+  topics: ["temperature", "precipitation", "extremes", "historical_comparison"]
+  regions: ["US", "global"]
+  update_cadence: "daily"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    Free REST API (token required; register free at https://www.ncdc.noaa.gov/cdo-web/token).
+    Set NOAA_API_TOKEN in .env. Provides station-level data for
+    historical comparison (how does this event rank vs. historical norm?).
+
+# ------------------------------------------------------------
+# SECTION 2 — SPECIALIST ANALYSTS & COMMODITY WEATHER DESKS
+# Reliability Tier 2. Established track records; verify claims against official data.
+# ------------------------------------------------------------
+
+- name: "Eric Snodgrass — Nutrien Ag Solutions (@Ag_Weather)"
+  type: "x"
+  url: "https://x.com/Ag_Weather"
+  access_method: "x"
+  topics: ["corn", "soybeans", "wheat", "ENSO", "US_crop_weather", "growing_season"]
+  regions: ["US", "Argentina", "Brazil"]
+  update_cadence: "daily (growing season)"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    Former Director of Atmospheric Sciences at U. Illinois; now Senior Science Fellow at Nutrien.
+    Widely followed by commodity traders and farmers. Strong academic background.
+    Also has YouTube: https://www.youtube.com/@NutrienAgSolutions
+    Look for posts on soil moisture, crop stress, ENSO teleconnections.
+
+- name: "Eric Snodgrass — Nutrien Ag Solutions YouTube"
+  type: "youtube"
+  url: "https://www.youtube.com/@NutrienAgSolutions"
+  channel_id: "UCNutrienAgSolutions"
+  access_method: "youtube"
+  topics: ["corn", "soybeans", "wheat", "growing_season_weather", "ENSO"]
+  regions: ["US", "global"]
+  update_cadence: "weekly (growing season)"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    Eric Snodgrass's weekly in-depth agricultural weather forecast videos.
+    Transcript extraction: use yt-dlp with subtitle download.
+    Most relevant Apr–Nov (US growing season); still active Oct–Mar for ENSO/South America.
+
+- name: "WeatherBELL Analytics — Daily Maps & Blog"
+  type: "news"
+  url: "https://www.weatherbell.com/"
+  access_method: "html"
+  topics: ["temperature_anomaly", "precipitation_anomaly", "natural_gas", "agriculture", "tropical"]
+  regions: ["US", "global"]
+  update_cadence: "daily"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    Founded by Joe D'Aleo (co-founder of The Weather Channel) and Joe Bastardi.
+    Long track record in commodity weather forecasting. Free daily maps and
+    periodic blog posts; subscription required for full forecasts.
+    Focus on natural gas and agricultural weather patterns.
+
+- name: "Jim Roemer — Best Weather Inc."
+  type: "news"
+  url: "https://www.bestweatherinc.com/"
+  access_method: "html"
+  topics: ["natural_gas", "agriculture", "ENSO", "commodity_trading"]
+  regions: ["US", "global"]
+  update_cadence: "weekly"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    NFA-registered CTA and meteorologist with 30+ years commodity weather experience.
+    Publishes weekly free commentary on natgas, ags, and ENSO.
+    Subscription required for full model output.
+
+- name: "Maxar Technologies (formerly DTN) — Ag Weather Center"
+  type: "news"
+  url: "https://www.dtn.com/agriculture/weather/"
+  access_method: "html"
+  topics: ["corn", "soybeans", "wheat", "drought", "Brazil", "Argentina"]
+  regions: ["US", "South_America", "global"]
+  update_cadence: "daily"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    DTN/Progressive Farmer is the trade publication standard for US ag weather.
+    Free daily weather headlines; subscription for full forecast service.
+    Widely cited by commodity desks.
+
+- name: "Cropnosis / StoneX Weather (@cropnosis)"
+  type: "x"
+  url: "https://x.com/cropnosis"
+  access_method: "x"
+  topics: ["corn", "soybeans", "wheat", "Argentina", "Brazil", "South_America"]
+  regions: ["South_America", "US", "global"]
+  update_cadence: "daily"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    StoneX Group's commodity weather feed. Strong on South American crop weather.
+    Widely followed by ag commodity desks. Free on X; check for posts on
+    Argentine Pampas drought, Brazil weather, and ENSO updates.
+
+# ------------------------------------------------------------
+# SECTION 3 — COMMODITY NEWS WIRES & PUBLICATIONS
+# Reliability Tier 2. Established journalism; weather claims must be verified against official sources.
+# ------------------------------------------------------------
+
+- name: "Reuters — Commodities (agricultural + energy)"
+  type: "news"
+  url: "https://www.reuters.com/markets/commodities/"
+  access_method: "rss"
+  topics: ["corn", "soybeans", "wheat", "coffee", "cocoa", "sugar", "crude_oil", "natural_gas"]
+  regions: ["global"]
+  update_cadence: "continuous"
+  reliability_tier: 2
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    RSS: https://feeds.reuters.com/reuters/businessNews
+    Primary newswire for commodity weather event coverage. Look for headlines
+    mentioning drought, frost, hurricane, La Niña/El Niño, and supply disruptions.
+    Thomson Reuters commodity desk has strong sourcing in Brazil, Black Sea, and W. Africa.
+
+- name: "Bloomberg Commodities — Weather Events"
+  type: "news"
+  url: "https://www.bloomberg.com/commodities"
+  access_method: "html"
+  topics: ["all_commodities", "weather_events"]
+  regions: ["global"]
+  update_cadence: "continuous"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    Bloomberg terminal-quality news accessible via web for free headlines.
+    Full articles require subscription. Monitor headlines for weather impact stories.
+    Scrape headlines only (respect robots.txt).
+
+- name: "AgWeb — Weather and Markets"
+  type: "news"
+  url: "https://www.agweb.com/news/weather"
+  access_method: "rss"
+  topics: ["corn", "soybeans", "wheat", "cotton", "crop_conditions"]
+  regions: ["US"]
+  update_cadence: "daily"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    Farm Journal's AgWeb covers US crop weather with focus on daily market impacts.
+    RSS: https://www.agweb.com/news/weather/rss
+    Good for US-focused corn/soy/wheat weather market news.
+
+- name: "ICO — International Coffee Organization (market reports)"
+  type: "official_agency"
+  url: "https://www.ico.org/new_historical.asp"
+  access_method: "html"
+  topics: ["arabica_coffee", "robusta_coffee", "Brazil_frost", "Vietnam_drought"]
+  regions: ["Brazil", "Vietnam", "Colombia", "global"]
+  update_cadence: "monthly"
+  reliability_tier: 1
+  enabled: true  # APPROVED 2026-06-11
+  notes: >
+    ICO monthly market report includes weather impact sections.
+    The July 2021 report (cmr-0721-e.pdf) is the canonical reference for the 2021 Brazil frost.
+    Free download; HTML scrape of market report page.
+
+- name: "ICCO — International Cocoa Organization"
+  type: "official_agency"
+  url: "https://www.icco.org/category/press-releases/"
+  access_method: "html"
+  topics: ["cocoa", "Ivory_Coast", "Ghana", "El_Nino", "black_pod"]
+  regions: ["West_Africa", "global"]
+  update_cadence: "monthly"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    ICCO quarterly supply/demand estimates and seasonal crop reports.
+    Key data on Ivory Coast + Ghana crop conditions and disease pressure.
+
+- name: "UNICA — Brazil Sugarcane Crush Reports (bi-weekly)"
+  type: "official_agency"
+  url: "https://unica.com.br/en/"
+  access_method: "html"
+  topics: ["sugar", "ethanol", "Brazil", "Center_South", "ATR", "drought"]
+  regions: ["Brazil"]
+  update_cadence: "bi-weekly (crush season Apr–Nov)"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    UNICA bi-weekly press releases report Center-South cane crushed,
+    sugar and ethanol production, and ATR (sucrose content).
+    The benchmark real-time source for Brazilian sugar weather impact confirmation.
+
+# ------------------------------------------------------------
+# SECTION 4 — YOUTUBE CHANNELS
+# Reliability Tier 2–3. Watch for established meteorologists with market context.
+# ------------------------------------------------------------
+
+- name: "Nutrien Ag Solutions — Eric Snodgrass (YouTube)"
+  type: "youtube"
+  url: "https://www.youtube.com/@NutrienAgSolutions"
+  channel_id: "NutrienAgSolutions"
+  access_method: "youtube"
+  topics: ["corn", "soybeans", "wheat", "growing_season", "ENSO", "South_America"]
+  regions: ["US", "South_America"]
+  update_cadence: "weekly (Apr–Nov); monthly (Dec–Mar)"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    See notes under Section 2. Eric Snodgrass — the highest-credibility
+    public agricultural weather communicator with commodity market context.
+
+- name: "CME Group — Markets & Weather Education (YouTube)"
+  type: "youtube"
+  url: "https://www.youtube.com/@CMEGroup"
+  channel_id: "CMEGroup"
+  access_method: "youtube"
+  topics: ["natural_gas", "corn", "soybeans", "weather_derivatives", "HDD", "CDD"]
+  regions: ["US", "global"]
+  update_cadence: "weekly"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    CME Group publishes educational and market-commentary videos on weather-sensitive
+    contracts (natural gas HDD/CDD, ags). Useful for confirming market consensus framing.
+
+# ------------------------------------------------------------
+# SECTION 5 — X / TWITTER ACCOUNTS
+# Reliability Tier 2–3. Supplement only; verify against Tier 1 before acting.
+# Requires X API v2 bearer token (set TWITTER_BEARER_TOKEN in .env).
+# ------------------------------------------------------------
+
+- name: "Eric Snodgrass (@Ag_Weather)"
+  type: "x"
+  url: "https://x.com/Ag_Weather"
+  x_user_id: "Ag_Weather"
+  access_method: "x"
+  topics: ["corn", "soybeans", "wheat", "US_growing_season", "ENSO"]
+  regions: ["US", "South_America"]
+  update_cadence: "daily (growing season)"
+  reliability_tier: 2
+  enabled: false
+  notes: "See analyst notes above. Most credible free public ag weather feed on X."
+
+- name: "NOAA NWS (@NWS)"
+  type: "x"
+  url: "https://x.com/NWS"
+  x_user_id: "NWS"
+  access_method: "x"
+  topics: ["US_weather", "extremes", "hurricane", "freeze", "flooding"]
+  regions: ["US"]
+  update_cadence: "continuous"
+  reliability_tier: 1
+  enabled: false
+  notes: "Official NWS X account. High-signal for US extreme weather events and watches."
+
+- name: "NOAA NHC (@NHC_Atlantic)"
+  type: "x"
+  url: "https://x.com/NHC_Atlantic"
+  x_user_id: "NHC_Atlantic"
+  access_method: "x"
+  topics: ["hurricane", "tropical_cyclone", "Gulf_energy"]
+  regions: ["Atlantic", "Gulf_of_Mexico", "Caribbean"]
+  update_cadence: "continuous (active storms)"
+  reliability_tier: 1
+  enabled: false
+  notes: "Official Atlantic hurricane center. Monitor during June–November."
+
+- name: "StoneX / Cropnosis (@cropnosis)"
+  type: "x"
+  url: "https://x.com/cropnosis"
+  x_user_id: "cropnosis"
+  access_method: "x"
+  topics: ["South_America", "corn", "soybeans", "Argentina_drought", "Brazil"]
+  regions: ["South_America"]
+  update_cadence: "daily"
+  reliability_tier: 2
+  enabled: false
+  notes: "StoneX's commodity weather feed. Strong on Argentine and Brazilian weather."
+
+- name: "WeatherBell Joe Bastardi (@BigJoeBastardi)"
+  type: "x"
+  url: "https://x.com/BigJoeBastardi"
+  x_user_id: "BigJoeBastardi"
+  access_method: "x"
+  topics: ["US_weather", "natural_gas", "hurricane", "ENSO_patterns"]
+  regions: ["US", "global"]
+  update_cadence: "daily"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    Joe Bastardi — co-founder WeatherBELL; 40+ year experience; strong pattern recognition.
+    Controversial views on some climate topics — treat commodity forecasts as valuable
+    context but verify severity claims against NOAA official data.
+
+# ------------------------------------------------------------
+# SECTION 6 — NEWSLETTERS & FORUMS
+# Reliability Tier 2–3.
+# ------------------------------------------------------------
+
+- name: "Nutrien Ekonomics — Weather Outlook Podcast/Newsletter"
+  type: "newsletter"
+  url: "https://nutrien-ekonomics.com/category/weather/"
+  access_method: "rss"
+  topics: ["corn", "soybeans", "wheat", "ENSO", "growing_season"]
+  regions: ["US", "global"]
+  update_cadence: "monthly"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    Nutrien's Ekonomics platform hosts Eric Snodgrass's seasonal weather outlooks.
+    Good for structured context at the start of each growing season.
+
+- name: "Farmdoc Daily (University of Illinois)"
+  type: "newsletter"
+  url: "https://farmdocdaily.illinois.edu/"
+  access_method: "rss"
+  topics: ["corn", "soybeans", "wheat", "weather_risk_premium", "crop_insurance"]
+  regions: ["US", "global"]
+  update_cadence: "daily"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    Academic extension publication from Dept. of Agricultural and Consumer Economics, U. Illinois.
+    Published "The Weather Risk Premium in Coffee Futures Prices" (Dec 2023).
+    RSS: https://farmdocdaily.illinois.edu/feed
+    High-quality, peer-reviewed-adjacent analysis of weather-market relationships.
+
+- name: "Carbon Brief — Climate and Commodity Attribution"
+  type: "news"
+  url: "https://www.carbonbrief.org/"
+  access_method: "rss"
+  topics: ["ENSO", "attribution", "Panama_Canal", "drought", "flood", "climate_linkage"]
+  regions: ["global"]
+  update_cadence: "as_published"
+  reliability_tier: 2
+  enabled: false
+  notes: >
+    Carbon Brief publishes rapid attribution science (e.g., confirmed 2023 Panama Canal drought
+    was El Niño-driven). Peer-reviewed quality for event attribution claims.
+    RSS: https://www.carbonbrief.org/feed/
+
+# ------------------------------------------------------------
+# SECTION 7 — SHIPPING & LOGISTICS MONITORS
+# ------------------------------------------------------------
+
+- name: "Panama Canal Authority — Water Level Monitor"
+  type: "official_agency"
+  url: "https://www.pancanal.com/eng/op/transit-stats/index.html"
+  access_method: "html"
+  topics: ["Panama_Canal", "shipping", "LNG", "grain_freight", "Gatun_Lake"]
+  regions: ["Panama"]
+  update_cadence: "weekly"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    Official ACP transit statistics and water level data.
+    Monitor Gatun Lake level vs. restriction thresholds.
+    Trigger: draft restrictions → LNG and grain freight event.
+
+- name: "NOAA — Mississippi River Gauge (US Army Corps / NWS)"
+  type: "official_agency"
+  url: "https://water.weather.gov/ahps2/hydrograph.php?wfo=LIX&gage=MCYL1"
+  access_method: "html"
+  topics: ["Mississippi_River", "barge_freight", "corn", "soybeans", "grain_logistics"]
+  regions: ["US_Midwest", "US_South"]
+  update_cadence: "daily"
+  reliability_tier: 1
+  enabled: false
+  notes: >
+    NWS Advanced Hydrologic Prediction Service river gauges.
+    Key gauges: Memphis (MEMM7) and Cairo (CAIS2) on lower Mississippi.
+    Low water watch trigger: stage below -10 ft at Cairo / -5 ft at Memphis.
+    Also: https://www.drought.gov/watersheds/mississippi-river-dashboard/drought-lower-mississippi

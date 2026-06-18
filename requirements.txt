@@ -1,0 +1,47 @@
+# Weather Commodities Monitor — Python dependencies
+# Install: pip install -r requirements.txt
+
+# Core
+python-dotenv>=1.0.0
+pyyaml>=6.0.1
+requests>=2.31.0
+httpx>=0.26.0
+
+# Scheduling
+apscheduler>=3.10.4
+
+# HTML parsing / scraping
+beautifulsoup4>=4.12.3
+lxml>=5.1.0
+
+# RSS feeds
+feedparser>=6.0.11
+
+# LLM (OpenAI for event extraction + scoring)
+openai>=1.35.0
+
+# Database
+# SQLite is built in to Python; no extra package needed
+# For future Postgres migration:
+# psycopg2-binary>=2.9.9
+
+# Data manipulation
+pandas>=2.2.0
+
+# YouTube transcripts
+yt-dlp>=2024.5.1
+
+# Email
+# smtplib is built in; no extra package
+
+# Dashboard
+streamlit>=1.35.0
+plotly>=5.20.0
+altair>=5.3.0
+
+# Testing
+pytest>=8.2.0
+pytest-mock>=3.14.0
+
+# Logging
+structlog>=24.1.0
